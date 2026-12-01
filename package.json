@@ -1,0 +1,14 @@
+{
+  "name": "stream-cipher-lab",
+  "version": "1.0.0",
+  "description": "Stream Cipher Interactive Lab with a Node.js backend (Introduction to Cryptography)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Muniba Maqsood, Alishba Rasool",
+  "license": "MIT"
+}
