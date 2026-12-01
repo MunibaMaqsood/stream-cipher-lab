@@ -8,75 +8,209 @@
 :root{--bg:#0A1F44;--fg:#F2F6FF;--mut:#A9B8D6;--card:#13306B;--bd:#2A4A8A;--acc:#4DA3FF;--bad:#FF8A80;--ok:#5FD39A;--hl:#3B3315;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 6px}
-.sub{color:var(--mut);margin:0 0 14px}
+main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 6px}h3{font-size:1rem;margin:16px 0 4px;color:var(--acc)}
+.sub{color:var(--mut);margin:0 0 6px}
+.who{color:var(--mut);font-size:.85rem;margin:0 0 14px}
 .warn{background:var(--hl);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-bottom:14px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:.92rem}
 nav button[aria-selected="true"]{background:var(--acc);color:#06142e;border-color:var(--acc)}
 section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
 section.on{display:block}
 label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 3px}
 input[type=text],input[type=number],select{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
-button.go{margin-top:12px;padding:9px 16px;border:0;border-radius:8px;background:var(--acc);color:#06142e;font:inherit;cursor:pointer}
+button.go,button.ghost{margin-top:12px;margin-right:6px;padding:9px 16px;border-radius:8px;font:inherit;cursor:pointer}
+button.go{border:0;background:var(--acc);color:#06142e}
+button.ghost{border:1px solid var(--bd);background:transparent;color:var(--fg)}
 .row{margin-top:10px}.k{font-size:.8rem;color:var(--mut)}
 .box{font-family:Consolas,Menlo,monospace;font-size:.85rem;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;word-break:break-all;overflow-x:auto}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 .help{font-size:.9rem;color:var(--mut);margin-top:10px}
+.exp{font-size:.88rem;border-left:3px solid var(--acc);padding:2px 10px;margin-top:10px;color:var(--fg)}
+p,li{font-size:.95rem}ul{padding-left:20px;margin:6px 0}
+code{font-family:Consolas,Menlo,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:0 4px;font-size:.88em}
+.tw{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:520px}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);color:var(--acc)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.fb{background:var(--bg);border:1px solid var(--acc);border-radius:8px;padding:6px 10px;font-size:.85rem}
+.cells{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.cell{width:42px;text-align:center;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:4px 0 6px;font-family:Consolas,Menlo,monospace;font-size:1.1rem}
+.cell .idx{display:block;font-size:.62rem;color:var(--mut);font-family:system-ui,sans-serif}
+.cell.tap{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#0d2a5c}
+.taps{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.taps label{display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--fg)}
 </style>
 </head>
 <body>
 <main>
 <h1>Stream Cipher Interactive Lab</h1>
-<p class="sub">Artifact 7: Stream Cipher Encryption and Attack Simulator. Change the inputs and watch the results update.</p>
+<p class="sub">Stream Cipher Encryption and Attack Simulator. Change the inputs and watch the results update.</p>
+<p class="who">Student: [your name] &middot; ID: [your ID] &middot; Course: [course name] &middot; Instructor: [professor name]</p>
 <div class="warn"><b>Educational only.</b> The toy cipher is insecure on purpose. Use only made-up messages, never real data.</div>
 <nav role="tablist">
-<button role="tab" aria-selected="true" data-t="t1">1. XOR basics</button>
+<button role="tab" aria-selected="true" data-t="t0">Theory</button>
+<button role="tab" aria-selected="false" data-t="t1">1. XOR basics</button>
 <button role="tab" aria-selected="false" data-t="t2">2. Keystream reuse</button>
 <button role="tab" aria-selected="false" data-t="t3">3. Bit flipping</button>
 <button role="tab" aria-selected="false" data-t="t4">4. Seed recovery</button>
+<button role="tab" aria-selected="false" data-t="t5">5. LFSR lab</button>
+<button role="tab" aria-selected="false" data-t="t6">6. Defenses</button>
+<button role="tab" aria-selected="false" data-t="t7">References</button>
 </nav>
 
-<section id="t1" class="on">
+<!-- THEORY -->
+<section id="t0" class="on">
+<h2>Stream cipher theory</h2>
+<p>A <b>stream cipher</b> encrypts data one bit or byte at a time. A generator turns a short secret key (and a nonce) into a long pseudorandom <b>keystream</b> S. The message M is combined with S using XOR.</p>
+<div class="flow">
+<span class="fb">Key + nonce</span>&rarr;<span class="fb">Keystream generator</span>&rarr;<span class="fb">Keystream S</span>&rarr;<span class="fb">S &oplus; M = ciphertext C</span>
+</div>
+<h3>Why XOR?</h3>
+<p>XOR (&oplus;) outputs 1 when the two bits differ. Because <code>(M &oplus; S) &oplus; S = M</code>, the same operation encrypts and decrypts. See it in tab 1.</p>
+<div class="tw"><table style="min-width:300px;max-width:360px"><tr><th>A</th><th>B</th><th>A &oplus; B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></div>
+<h3>Key terms</h3>
+<ul>
+<li><b>Key / seed:</b> the shared secret that starts the generator.</li>
+<li><b>Nonce (IV):</b> a public value that must be unique for every message, so the same key never gives the same keystream twice.</li>
+<li><b>Keystream:</b> the pseudorandom bytes produced by the generator.</li>
+<li><b>One-Time Pad:</b> a truly random key as long as the message, used once. It is perfectly secret, but impractical. A stream cipher approximates it with a short key.</li>
+<li><b>Synchronous stream cipher:</b> the keystream does not depend on the message (LFSR, RC4, ChaCha20). <b>Self-synchronizing:</b> the keystream depends on previous ciphertext, so the receiver recovers after lost bits.</li>
+</ul>
+<h3>Stream cipher vs. block cipher</h3>
+<div class="tw"><table>
+<tr><th></th><th>Stream cipher</th><th>Block cipher</th></tr>
+<tr><td>Unit processed</td><td>1 bit or byte at a time</td><td>Fixed block (e.g. 128 bits)</td></tr>
+<tr><td>Core operation</td><td>XOR with a keystream</td><td>Substitution and permutation rounds</td></tr>
+<tr><td>Examples</td><td>RC4, ChaCha20, A5/1</td><td>AES, DES</td></tr>
+<tr><td>Typical strength</td><td>Fast, small, good for streaming data</td><td>Flexible, used with modes (CBC, GCM)</td></tr>
+<tr><td>Main danger</td><td>Never reuse a key and nonce</td><td>Wrong mode or padding mistakes</td></tr>
+</table></div>
+<h3>The toy cipher used in tabs 1 to 4</h3>
+<p>Its keystream is a linear congruential generator: <code>s &larr; (1103515245 &middot; s + 12345) mod 2<sup>31</sup></code>, and each keystream byte is bits 16 to 23 of <code>s</code>. It is fast and looks random, but it is <b>predictable</b>, and only the low 24 bits of the seed affect the output. That is why tab 4 can break it. Real systems use cryptographically secure generators such as ChaCha20.</p>
+<div class="exp"><b>How to use this lab:</b> go through the tabs in order. Each tab ends with an &ldquo;Expected result&rdquo; line saying what you should see.</div>
+</section>
+
+<!-- 1 XOR -->
+<section id="t1">
 <h2>Lock and unlock a message</h2>
 <p class="help">Encryption is C = M xor S. Decrypting with the same keystream S gives M back. A different seed gives garbage.</p>
 <label for="m1">Message M</label><input type="text" id="m1" value="HELLO">
 <label for="s1">Seed (a number)</label><input type="number" id="s1" value="42" min="0">
 <label for="s1b">Seed used to decrypt</label><input type="number" id="s1b" value="42" min="0">
+<button class="ghost" data-reset="t1">Reset</button>
 <div id="o1"></div>
+<div class="exp"><b>Expected result:</b> with equal seeds the original message is recovered. Change the decrypt seed by 1 and the output becomes unreadable. The keystream should be close to 50% ones, which is what &ldquo;looks random&rdquo; means.</div>
 </section>
 
+<!-- 2 REUSE -->
 <section id="t2">
 <h2>What goes wrong when a keystream is reused</h2>
 <p class="help">With the same keystream, C1 xor C2 equals M1 xor M2. The key disappears, and the attacker can guess words (cribs).</p>
 <label for="a1">Message 1</label><input type="text" id="a1" value="ATTACK AT DAWN">
 <label for="a2">Message 2</label><input type="text" id="a2" value="RETREAT AT DUSK">
-<label for="s2">Seed</label><input type="number" id="s2" value="2024" min="0">
+<label for="s2">Seed (the secret key)</label><input type="number" id="s2" value="2024" min="0">
 <label for="mode">Keystream for message 2</label>
-<select id="mode"><option value="same">Same keystream (the mistake)</option><option value="diff">Different keystream (safe)</option></select>
+<select id="mode"><option value="same" selected>Same keystream (the mistake)</option><option value="diff">Different seed for message 2 (safe, but hard to manage)</option><option value="nonce">Same key, fresh nonce per message (the real fix)</option></select>
 <label for="crib">Attacker guess (crib)</label><input type="text" id="crib" value=" AT ">
+<button class="ghost" data-reset="t2">Reset</button>
 <div id="o2"></div>
+<div class="exp"><b>Expected result:</b> in &ldquo;Same keystream&rdquo; the relation is TRUE, M2 is recovered, and crib dragging shows readable text. In the two safe modes the relation is FALSE and nothing leaks.</div>
 </section>
 
+<!-- 3 FLIP -->
 <section id="t3">
 <h2>Change a message without the key</h2>
 <p class="help">The attacker knows the original text and XORs the ciphertext with (original xor wanted). The receiver sees no error because plain XOR has no authentication. ChaCha20-Poly1305 would reject this change.</p>
 <label for="b1">Original message (attacker knows it)</label><input type="text" id="b1" value="PAY BOB 100 RS">
 <label for="b2">Wanted message (same length)</label><input type="text" id="b2" value="PAY BOB 900 RS">
 <label for="s3">Seed</label><input type="number" id="s3" value="7" min="0">
+<button class="ghost" data-reset="t3">Reset</button>
 <div id="o3"></div>
+<div class="exp"><b>Expected result:</b> only the bytes where the messages differ change in the ciphertext (marked), and the receiver decrypts the forged message &ldquo;PAY BOB 900 RS&rdquo; without any error.</div>
 </section>
 
+<!-- 4 SEED -->
 <section id="t4">
 <h2>Recover the seed from known plaintext</h2>
 <p class="help">Only the low 24 bits of the seed change the keystream, so at most 16,777,216 seeds exist. The attacker knows the start of the message and tries every seed.</p>
 <label for="d1">Secret seed (0 to 16777215)</label><input type="number" id="d1" value="13579246" min="0" max="16777215">
 <label for="d2">Message</label><input type="text" id="d2" value="ATTACK AT DAWN. MEET AT THE OLD BRIDGE.">
 <label for="d3">Known start of the message</label><input type="text" id="d3" value="ATTACK">
-<button class="go" id="run4">Run attack</button>
+<button class="go" id="run4">Run attack</button><button class="ghost" data-reset="t4">Reset</button>
 <div id="o4"></div>
+<div class="exp"><b>Expected result:</b> the attack finds the seed in a few seconds and decrypts the whole message. The last line shows why a real 128-bit key cannot be searched this way.</div>
+</section>
+
+<!-- 5 LFSR -->
+<section id="t5">
+<h2>LFSR lab: a real stream cipher building block</h2>
+<p class="help">A Linear Feedback Shift Register is a row of bits. At every clock tick, the tapped stages are XORed to make a feedback bit, the register shifts right, the feedback enters at stage 1, and the bit leaving stage 8 is one keystream bit. LFSRs are used in hardware ciphers such as A5/1 (GSM) and Bluetooth E0.</p>
+<label for="lp">Preset taps</label>
+<select id="lp"><option value="8,6,5,4" selected>x&#8312;+x&#8310;+x&#8309;+x&#8308;+1 (expected period 255)</option><option value="8,4,3,2">x&#8312;+x&#8308;+x&sup3;+x&sup2;+1 (expected period 255)</option><option value="8,7">x&#8312;+x&#8311;+1 (a poor choice, watch the period)</option><option value="8">only stage 8 (degenerate rotation)</option></select>
+<label>Taps (stages XORed to make the feedback bit)</label>
+<div class="taps" id="taps">
+<label><input type="checkbox" value="1">1</label><label><input type="checkbox" value="2">2</label><label><input type="checkbox" value="3">3</label><label><input type="checkbox" value="4" checked>4</label><label><input type="checkbox" value="5" checked>5</label><label><input type="checkbox" value="6" checked>6</label><label><input type="checkbox" value="7">7</label><label><input type="checkbox" value="8" checked>8</label>
+</div>
+<label for="l1">Seed (8 bits, not all zero)</label><input type="text" id="l1" value="10110101" maxlength="8" inputmode="numeric">
+<label for="l2">Message to encrypt with this LFSR keystream (up to 16 characters)</label><input type="text" id="l2" value="HI" maxlength="16">
+<button class="go" id="lstep">Step 1 clock</button><button class="go" id="l8">Run 8 clocks</button><button class="ghost" id="lrst">Restart register</button><button class="ghost" data-reset="t5">Reset all</button>
+<div id="o5"></div>
+<div class="exp"><b>Expected result:</b> with the first preset the period is 255 (the maximum 2<sup>8</sup>&minus;1) with 128 ones and 127 zeros. The attack section shows that just 16 keystream bits are enough to rebuild the generator, so an LFSR alone is never secure.</div>
+</section>
+
+<!-- 6 DEFENSES -->
+<section id="t6">
+<h2>Why each attack works and how to defend</h2>
+<div class="tw"><table>
+<tr><th>Attack (tab)</th><th>Root cause</th><th>Defense</th></tr>
+<tr><td>Keystream reuse (2)</td><td>Same key and nonce used for two messages, so C1 &oplus; C2 = M1 &oplus; M2</td><td>A unique nonce for every message under one key; never reuse a (key, nonce) pair</td></tr>
+<tr><td>Bit flipping (3)</td><td>XOR encryption is malleable and has no integrity check</td><td>Authenticated encryption (AEAD): ChaCha20-Poly1305 or AES-GCM</td></tr>
+<tr><td>Seed recovery (4)</td><td>Tiny effective key space (2<sup>24</sup>) and a predictable generator</td><td>Random 128 or 256-bit keys and a cryptographically secure generator</td></tr>
+<tr><td>LFSR prediction (5)</td><td>Linear generator: 2L known bits reveal it (Berlekamp&ndash;Massey)</td><td>Add non-linearity (combiners, filters, irregular clocking) or use a modern cipher</td></tr>
+</table></div>
+<h3>Comparison of real stream ciphers</h3>
+<div class="tw"><table>
+<tr><th></th><th>LFSR (alone)</th><th>RC4</th><th>A5/1</th><th>ChaCha20</th></tr>
+<tr><td>Structure</td><td>Shift register with XOR feedback</td><td>256-byte state, swaps</td><td>Three irregularly clocked LFSRs (19, 22, 23 bits)</td><td>Add-rotate-XOR on a 512-bit state</td></tr>
+<tr><td>Key size</td><td>Register length</td><td>40 to 2048 bits</td><td>64 bits</td><td>256 bits (96-bit nonce)</td></tr>
+<tr><td>Status</td><td>Insecure alone (linear)</td><td>Broken, prohibited in TLS (RFC 7465)</td><td>Broken, practical attacks exist</td><td>Secure, standardized (RFC 8439)</td></tr>
+<tr><td>Known weakness</td><td>Berlekamp&ndash;Massey</td><td>Biased early output; WEP attack (FMS, 2001)</td><td>Time-memory trade-off attacks</td><td>None practical; nonce must be unique</td></tr>
+<tr><td>Used in</td><td>Hardware building block</td><td>WEP, early TLS</td><td>GSM mobile networks</td><td>TLS 1.3, WireGuard, OpenSSH</td></tr>
+</table></div>
+<h3>Rules to remember</h3>
+<ul>
+<li>Never encrypt two messages with the same key and nonce.</li>
+<li>Encryption alone is not enough: always authenticate (AEAD).</li>
+<li>Do not invent your own cipher. Use a vetted library.</li>
+<li>Key length matters only if the generator is also secure.</li>
+</ul>
+<h3>What I learned</h3>
+<ul>
+<li>XOR with a keystream is simple, which is also why every mistake in key handling is fatal.</li>
+<li>Reusing a keystream leaks the XOR of the plaintexts, and cribs turn that into readable text.</li>
+<li>Confidentiality does not give integrity: an attacker can edit a ciphertext blindly.</li>
+<li>A large nominal key is worthless if the effective key space is small.</li>
+<li>Linear generators such as an LFSR can be rebuilt from a few bits, so real ciphers add non-linearity.</li>
+</ul>
+</section>
+
+<!-- REFERENCES -->
+<section id="t7">
+<h2>References</h2>
+<ul>
+<li>W. Stallings, <i>Cryptography and Network Security: Principles and Practice</i>, Pearson (stream ciphers and RC4 chapters).</li>
+<li>A. Menezes, P. van Oorschot, S. Vanstone, <i>Handbook of Applied Cryptography</i>, CRC Press, 1996, chapter on stream ciphers.</li>
+<li>J. L. Massey, &ldquo;Shift-register synthesis and BCH decoding,&rdquo; <i>IEEE Transactions on Information Theory</i>, 1969 (Berlekamp&ndash;Massey algorithm).</li>
+<li>S. Fluhrer, I. Mantin, A. Shamir, &ldquo;Weaknesses in the Key Scheduling Algorithm of RC4,&rdquo; 2001.</li>
+<li>D. J. Bernstein, &ldquo;ChaCha, a variant of Salsa20,&rdquo; 2008.</li>
+<li>RFC 8439: ChaCha20 and Poly1305 for IETF Protocols.</li>
+<li>RFC 7465: Prohibiting RC4 Cipher Suites.</li>
+</ul>
+<p class="help">Check the exact titles and editions against your course material before submitting.</p>
 </section>
 </main>
 
@@ -91,14 +225,28 @@ function xor(a,b){const n=Math.min(a.length,b.length),o=new Uint8Array(n);for(le
 const en=(m,seed)=>xor(m,ks(seed,m.length));
 const num=id=>Math.max(0,Math.floor(+$(id).value||0));
 const line=(k,v)=>`<div class="row"><div class="k">${k}</div><div class="box">${v}</div></div>`;
+function balance(b){let one=0;for(const x of b){let v=x;while(v){one+=v&1;v>>=1}}const tot=b.length*8;return{one,zero:tot-one,tot}}
 
-function r1(){const m=enc($("m1").value),s=num("s1"),d=num("s1b"),c=en(m,s),p=en(c,d);
- $("o1").innerHTML=line("Message M (hex)",hex(m))+line("Keystream S (hex)",hex(ks(s,m.length)))+line("Ciphertext C = M xor S (hex)",hex(c))+
- line("Decrypted with seed "+d,esc(vis(p))+" &nbsp; "+(s===d?'<span class="ok">original recovered</span>':'<span class="bad">wrong seed: unreadable</span>'));}
+/*PURE*/
+function lfsrBits(seed,taps,n){let st=seed.slice(),o=[];for(let i=0;i<n;i++){let f=0;for(const t of taps)f^=st[t-1];o.push(st[7]);st=[f,...st.slice(0,7)]}return o}
+function lfsrPeriod(seed,taps){let st=seed.slice(),n=0,ones=0;const key=seed.join("");do{let f=0;for(const t of taps)f^=st[t-1];ones+=st[7];st=[f,...st.slice(0,7)];n++}while(st.join("")!==key&&n<300);return{n,ones,back:st.join("")===key}}
+function bm(s){const n=s.length;let c=new Array(n+1).fill(0),b=new Array(n+1).fill(0);c[0]=b[0]=1;let L=0,m=-1;
+ for(let i=0;i<n;i++){let d=s[i];for(let j=1;j<=L;j++)d^=c[j]&s[i-j];
+  if(d){const t=c.slice(),sh=i-m;for(let j=0;j+sh<=n;j++)c[j+sh]^=b[j];if(2*L<=i){L=i+1-L;m=i;b=t}}}
+ return{L,c:c.slice(0,L+1)}}
+function extend(obs,c,L,total){const q=obs.slice();for(let i=q.length;i<total;i++){let v=0;for(let j=1;j<=L;j++)if(c[j])v^=q[i-j];q.push(v)}return q}
+/*ENDPURE*/
 
-function r2(){const m1=enc($("a1").value),m2=enc($("a2").value),s=num("s2"),c1=en(m1,s),c2=en(m2,$("mode").value==="same"?s:s+1),
- x=xor(c1,c2),mx=xor(m1,m2),eq=hex(x)===hex(mx),cr=enc($("crib").value);
- let h=line("C1 (hex)",hex(c1))+line("C2 (hex)",hex(c2))+line("C1 xor C2 (hex)",hex(x))+line("M1 xor M2 (hex)",hex(mx))+
+function r1(){const m=enc($("m1").value),s=num("s1"),d=num("s1b"),c=en(m,s),p=en(c,d),k=ks(s,m.length),bl=balance(k),pc=bl.tot?(100*bl.one/bl.tot).toFixed(1):"0";
+ $("o1").innerHTML=line("Message M (hex)",hex(m))+line("Keystream S (hex)",hex(k))+line("Ciphertext C = M xor S (hex)",hex(c))+
+ line("Decrypted with seed "+d,esc(vis(p))+" &nbsp; "+(s===d?'<span class="ok">original recovered</span>':'<span class="bad">wrong seed: unreadable</span>'))+
+ line("Keystream balance",bl.one+" ones / "+bl.zero+" zeros ("+pc+"% ones). Close to 50% is what a random-looking keystream should show.");}
+
+function r2(){const m1=enc($("a1").value),m2=enc($("a2").value),s=num("s2"),mode=$("mode").value;
+ let k1=s,k2=s;if(mode==="diff")k2=s+1;else if(mode==="nonce"){k1=s+1000003;k2=s+2000006}
+ const c1=en(m1,k1),c2=en(m2,k2),x=xor(c1,c2),mx=xor(m1,m2),eq=hex(x)===hex(mx),cr=enc($("crib").value);
+ let h=(mode==="nonce"?'<div class="row k">Nonces 1 and 2 are sent in the clear. Only the key (seed) is secret.</div>':"")+
+ line("C1 (hex)",hex(c1))+line("C2 (hex)",hex(c2))+line("C1 xor C2 (hex)",hex(x))+line("M1 xor M2 (hex)",hex(mx))+
  `<div class="row">Relation C1 xor C2 = M1 xor M2: ${eq?'<span class="bad">TRUE: the keystream cancelled and plaintext leaks</span>':'<span class="ok">FALSE: nothing leaks</span>'}</div>`;
  h+=line("Attacker knows M1, recovers M2 = (C1 xor C2) xor M1",esc(vis(xor(x,m1))));
  let r="";if(cr.length&&cr.length<=x.length){for(let i=0;i+cr.length<=x.length;i++){const t=xor(x.slice(i,i+cr.length),cr);if([...t].every(b=>b===32||(b>=65&&b<=90)||(b>=97&&b<=122)))r+=`offset ${i}: <mark>${esc(vis(t))}</mark><br>`}}
@@ -113,25 +261,78 @@ function r3(){const a=enc($("b1").value),b=enc($("b2").value),s=num("s3");
  line("Receiver decrypts C’",esc(vis(en(f,s)))+' &nbsp; <span class="bad">accepted, no error</span>')+
  '<div class="row ok">With ChaCha20-Poly1305 the same change fails the authentication tag and is rejected.</div>';}
 
-function r4(){const o=$("o4");o.innerHTML='<div class="row">Searching…</div>';
- setTimeout(()=>{const seed=Math.min(16777215,num("d1")),m=enc($("d2").value),kn=enc($("d3").value),ct=en(m,seed);
-  if(!kn.length){o.innerHTML='<div class="row bad">Enter some known text.</div>';return}
-  const n=Math.min(kn.length,ct.length),k=xor(kn.slice(0,n),ct.slice(0,n)),f=k[0],t0=performance.now();let found=null,tried=16777216;
-  for(let s=0;s<16777216;s++){if((((Math.imul(1103515245,s)+12345)&0xFFFFFF)>>>16)!==f)continue;
-   const t=ks(s,n);let ok=true;for(let i=0;i<n;i++)if(t[i]!==k[i]){ok=false;break}if(ok){found=s;tried=s+1;break}}
-  const dt=((performance.now()-t0)/1000).toFixed(2);
+let tok4=0;
+function r4(){const o=$("o4"),tok=++tok4,LIM=16777216;
+ const seed=Math.min(16777215,num("d1")),m=enc($("d2").value),kn=enc($("d3").value),ct=en(m,seed);
+ if(!kn.length){o.innerHTML='<div class="row bad">Enter some known text.</div>';return}
+ const n=Math.min(kn.length,ct.length),k=xor(kn.slice(0,n),ct.slice(0,n)),f=k[0],t0=performance.now();
+ let s=0,found=null;
+ function finish(){const dt=Math.max((performance.now()-t0)/1000,0.001),tried=found===null?LIM:found+1,rate=tried/dt;
+  const yrs=Math.pow(2,128)/rate/31557600;
   o.innerHTML=line("Ciphertext (hex)",hex(ct))+line("Keystream bytes known to the attacker",hex(k))+
   (found===null?'<div class="row bad">No seed found. Try more known text.</div>':
-  line("Seed found",`<b>${found}</b> after ${tried.toLocaleString()} candidates in ${dt} s`)+line("Decrypted message",esc(vis(en(ct,found))))+
-  '<div class="row">Seeds that differ only in the top 7 bits give the same keystream, so the effective key space is 2^24, not 2^31.</div>');},20);}
+  line("Seed found",`<b>${found}</b> after ${tried.toLocaleString()} candidates in ${dt.toFixed(2)} s`)+line("Decrypted message",esc(vis(en(ct,found))))+
+  '<div class="row">Seeds that differ only in the top 7 bits give the same keystream, so the effective key space is 2^24, not 2^31.</div>')+
+  `<div class="row">At this speed (about ${(rate/1e6).toFixed(1)} million seeds per second) a 128-bit key space would need about <b>${yrs.toExponential(1)} years</b>. Key size is what protects real ciphers.</div>`;}
+ function chunk(){if(tok!==tok4)return;const end=Math.min(LIM,s+(1<<20));
+  for(;s<end;s++){if((((Math.imul(1103515245,s)+12345)&0xFFFFFF)>>>16)!==f)continue;
+   const t=ks(s,n);let ok=true;for(let i=0;i<n;i++)if(t[i]!==k[i]){ok=false;break}if(ok){found=s;break}}
+  if(found!==null||s>=LIM){finish();return}
+  o.innerHTML='<div class="row">Searching… '+Math.floor(100*s/LIM)+'% ('+s.toLocaleString()+' of '+LIM.toLocaleString()+' seeds tried)</div>';setTimeout(chunk,0)}
+ o.innerHTML='<div class="row">Searching…</div>';setTimeout(chunk,20);}
 
+/* LFSR lab */
+let LS=null;
+const tapsSel=()=>[...document.querySelectorAll("#taps input:checked")].map(e=>+e.value);
+function seedBits(){const v=$("l1").value.trim();if(!/^[01]{8}$/.test(v))return null;const a=[...v].map(Number);return a.some(x=>x)?a:null}
+function lfsrTick(n){if(!LS)return;for(let i=0;i<n;i++){let f=0;for(const t of LS.taps)f^=LS.st[t-1];LS.out.push(LS.st[7]);LS.st=[f,...LS.st.slice(0,7)];LS.n++}rl()}
+function rl(){const o=$("o5"),seed=seedBits(),taps=tapsSel();
+ if(!seed){LS=null;o.innerHTML='<div class="row bad">The seed must be exactly 8 bits (0 or 1) and not all zero, otherwise the register stays at zero forever.</div>';return}
+ if(!taps.length){LS=null;o.innerHTML='<div class="row bad">Select at least one tap.</div>';return}
+ const key=seed.join("")+"|"+taps.join(",");
+ if(!LS||LS.key!==key)LS={key,taps,st:seed.slice(),out:[],n:0};
+ let nf=0;for(const t of taps)nf^=LS.st[t-1];
+ const cells=LS.st.map((b,i)=>`<div class="cell${taps.includes(i+1)?" tap":""}"><span class="idx">${i+1}${i===7?" out":""}</span>${b}</div>`).join("");
+ const outStr=LS.out.join("").replace(/(.{8})/g,"$1 ").trim();
+ let h=`<div class="row"><div class="k">Register after ${LS.n} clock(s). Highlighted stages are the taps. Stage 8 is the output.</div><div class="cells">${cells}</div></div>`+
+  line("Next feedback bit = "+taps.slice().reverse().map(t=>"stage "+t).join(" xor "),String(nf))+
+  line("Keystream bits produced so far",outStr||"none yet, press Step");
+ const P=lfsrPeriod(seed,taps);
+ h+=`<h3>Period and balance</h3>`+(P.back?line("Period of this register",`<b>${P.n}</b> (maximum for 8 bits is 255) &nbsp; ${P.n===255?'<span class="ok">maximal</span>':'<span class="bad">short period: the keystream repeats too soon</span>'}`)+line("Ones / zeros in one period",P.ones+" / "+(P.n-P.ones)):
+  '<div class="row bad">The state never returns to the seed (tap 8 is not used), so the register is degenerate.</div>');
+ const msg=enc($("l2").value).slice(0,16);
+ if(msg.length){const bits=lfsrBits(seed,taps,8*msg.length),kb=new Uint8Array(msg.length);
+  for(let i=0;i<msg.length;i++)kb[i]=parseInt(bits.slice(8*i,8*i+8).join(""),2);
+  const c=xor(msg,kb),back=xor(c,kb);
+  h+=`<h3>Encrypt with the LFSR keystream</h3>`+line("Message (hex)",hex(msg))+line("Keystream (hex)",hex(kb))+line("Ciphertext (hex)",hex(c))+line("Decrypted with the same seed and taps",esc(vis(back)))}
+ const obs=lfsrBits(seed,taps,16),act=lfsrBits(seed,taps,48),r=bm(obs),pred=extend(obs,r.c,r.L,48),okp=pred.join("")===act.join("");
+ const rec=[];for(let j=1;j<=r.L;j++)if(r.c[j])rec.push("s[i-"+j+"]");
+ h+=`<h3>Attack: Berlekamp–Massey</h3><div class="row">The attacker sees only the first 16 keystream bits and runs the Berlekamp–Massey algorithm.</div>`+
+  line("Linear complexity L (shortest LFSR that makes these bits)",String(r.L))+
+  line("Recovered recurrence",rec.length?"s[i] = "+rec.join(" xor "):"none (all-zero sequence)")+
+  `<div class="row">Predicting the next 32 bits with it: ${okp?'<span class="bad">all 32 match. The whole keystream is now known, so the LFSR is broken.</span>':'<span class="ok">mismatch</span>'}</div>`;
+ o.innerHTML=h}
+
+/* wiring */
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
-["m1","s1","s1b"].forEach(i=>$(i).oninput=r1);
-["a1","a2","s2","mode","crib"].forEach(i=>$(i).oninput=r2);
-["b1","b2","s3"].forEach(i=>$(i).oninput=r3);
-$("run4").onclick=r4;r1();r2();r3();
+$("t1").addEventListener("input",r1);$("t2").addEventListener("input",r2);$("t3").addEventListener("input",r3);
+$("t5").addEventListener("input",e=>{
+ if(e.target.id==="lp"){const t=e.target.value.split(",");document.querySelectorAll("#taps input").forEach(c=>c.checked=t.includes(c.value))}
+ rl()});
+$("run4").onclick=r4;
+$("lstep").onclick=()=>lfsrTick(1);$("l8").onclick=()=>lfsrTick(8);$("lrst").onclick=()=>{LS=null;rl()};
+document.querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{
+ const sec=$(b.dataset.reset);
+ sec.querySelectorAll("input,select").forEach(el=>{
+  if(el.type==="checkbox")el.checked=el.defaultChecked;
+  else if(el.tagName==="SELECT"){const d=[...el.options].find(o=>o.defaultSelected);if(d)el.value=d.value}
+  else el.value=el.defaultValue});
+ if(sec.id==="t4"){tok4++;$("o4").innerHTML=""}
+ if(sec.id==="t5")LS=null;
+ if(sec.id==="t1")r1();if(sec.id==="t2")r2();if(sec.id==="t3")r3();if(sec.id==="t5")rl()});
+r1();r2();r3();rl();
 </script>
 </body>
 </html>
