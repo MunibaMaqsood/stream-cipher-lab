@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stream Cipher Interactive Lab</title>
+<style>
+:root{--bg:#0A1F44;--fg:#F2F6FF;--mut:#A9B8D6;--card:#13306B;--bd:#2A4A8A;--acc:#4DA3FF;--bad:#FF8A80;--ok:#5FD39A;--hl:#3B3315;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 14px}
+.warn{background:var(--hl);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-bottom:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button[aria-selected="true"]{background:var(--acc);color:#06142e;border-color:var(--acc)}
+section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+section.on{display:block}
+label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 3px}
+input[type=text],input[type=number],select{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+button.go{margin-top:12px;padding:9px 16px;border:0;border-radius:8px;background:var(--acc);color:#06142e;font:inherit;cursor:pointer}
+.row{margin-top:10px}.k{font-size:.8rem;color:var(--mut)}
+.box{font-family:Consolas,Menlo,monospace;font-size:.85rem;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;word-break:break-all;overflow-x:auto}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.help{font-size:.9rem;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Stream Cipher Interactive Lab</h1>
+<p class="sub">Artifact 7: Stream Cipher Encryption and Attack Simulator. Change the inputs and watch the results update.</p>
+<div class="warn"><b>Educational only.</b> The toy cipher is insecure on purpose. Use only made-up messages, never real data.</div>
+<nav role="tablist">
+<button role="tab" aria-selected="true" data-t="t1">1. XOR basics</button>
+<button role="tab" aria-selected="false" data-t="t2">2. Keystream reuse</button>
+<button role="tab" aria-selected="false" data-t="t3">3. Bit flipping</button>
+<button role="tab" aria-selected="false" data-t="t4">4. Seed recovery</button>
+</nav>
+
+<section id="t1" class="on">
+<h2>Lock and unlock a message</h2>
+<p class="help">Encryption is C = M xor S. Decrypting with the same keystream S gives M back. A different seed gives garbage.</p>
+<label for="m1">Message M</label><input type="text" id="m1" value="HELLO">
+<label for="s1">Seed (a number)</label><input type="number" id="s1" value="42" min="0">
+<label for="s1b">Seed used to decrypt</label><input type="number" id="s1b" value="42" min="0">
+<div id="o1"></div>
+</section>
+
+<section id="t2">
+<h2>What goes wrong when a keystream is reused</h2>
+<p class="help">With the same keystream, C1 xor C2 equals M1 xor M2. The key disappears, and the attacker can guess words (cribs).</p>
+<label for="a1">Message 1</label><input type="text" id="a1" value="ATTACK AT DAWN">
+<label for="a2">Message 2</label><input type="text" id="a2" value="RETREAT AT DUSK">
+<label for="s2">Seed</label><input type="number" id="s2" value="2024" min="0">
+<label for="mode">Keystream for message 2</label>
+<select id="mode"><option value="same">Same keystream (the mistake)</option><option value="diff">Different keystream (safe)</option></select>
+<label for="crib">Attacker guess (crib)</label><input type="text" id="crib" value=" AT ">
+<div id="o2"></div>
+</section>
+
+<section id="t3">
+<h2>Change a message without the key</h2>
+<p class="help">The attacker knows the original text and XORs the ciphertext with (original xor wanted). The receiver sees no error because plain XOR has no authentication. ChaCha20-Poly1305 would reject this change.</p>
+<label for="b1">Original message (attacker knows it)</label><input type="text" id="b1" value="PAY BOB 100 RS">
+<label for="b2">Wanted message (same length)</label><input type="text" id="b2" value="PAY BOB 900 RS">
+<label for="s3">Seed</label><input type="number" id="s3" value="7" min="0">
+<div id="o3"></div>
+</section>
+
+<section id="t4">
+<h2>Recover the seed from known plaintext</h2>
+<p class="help">Only the low 24 bits of the seed change the keystream, so at most 16,777,216 seeds exist. The attacker knows the start of the message and tries every seed.</p>
+<label for="d1">Secret seed (0 to 16777215)</label><input type="number" id="d1" value="13579246" min="0" max="16777215">
+<label for="d2">Message</label><input type="text" id="d2" value="ATTACK AT DAWN. MEET AT THE OLD BRIDGE.">
+<label for="d3">Known start of the message</label><input type="text" id="d3" value="ATTACK">
+<button class="go" id="run4">Run attack</button>
+<div id="o4"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const enc=s=>new TextEncoder().encode(s);
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join(" ");
+const vis=b=>[...b].map(c=>c>=32&&c<127?String.fromCharCode(c):"·").join("");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function ks(seed,n){let s=seed&0x7FFFFFFF;const o=new Uint8Array(n);for(let i=0;i<n;i++){s=(Math.imul(1103515245,s)+12345)&0x7FFFFFFF;o[i]=(s>>>16)&255}return o}
+function xor(a,b){const n=Math.min(a.length,b.length),o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=a[i]^b[i];return o}
+const en=(m,seed)=>xor(m,ks(seed,m.length));
+const num=id=>Math.max(0,Math.floor(+$(id).value||0));
+const line=(k,v)=>`<div class="row"><div class="k">${k}</div><div class="box">${v}</div></div>`;
+
+function r1(){const m=enc($("m1").value),s=num("s1"),d=num("s1b"),c=en(m,s),p=en(c,d);
+ $("o1").innerHTML=line("Message M (hex)",hex(m))+line("Keystream S (hex)",hex(ks(s,m.length)))+line("Ciphertext C = M xor S (hex)",hex(c))+
+ line("Decrypted with seed "+d,esc(vis(p))+" &nbsp; "+(s===d?'<span class="ok">original recovered</span>':'<span class="bad">wrong seed: unreadable</span>'));}
+
+function r2(){const m1=enc($("a1").value),m2=enc($("a2").value),s=num("s2"),c1=en(m1,s),c2=en(m2,$("mode").value==="same"?s:s+1),
+ x=xor(c1,c2),mx=xor(m1,m2),eq=hex(x)===hex(mx),cr=enc($("crib").value);
+ let h=line("C1 (hex)",hex(c1))+line("C2 (hex)",hex(c2))+line("C1 xor C2 (hex)",hex(x))+line("M1 xor M2 (hex)",hex(mx))+
+ `<div class="row">Relation C1 xor C2 = M1 xor M2: ${eq?'<span class="bad">TRUE: the keystream cancelled and plaintext leaks</span>':'<span class="ok">FALSE: nothing leaks</span>'}</div>`;
+ h+=line("Attacker knows M1, recovers M2 = (C1 xor C2) xor M1",esc(vis(xor(x,m1))));
+ let r="";if(cr.length&&cr.length<=x.length){for(let i=0;i+cr.length<=x.length;i++){const t=xor(x.slice(i,i+cr.length),cr);if([...t].every(b=>b===32||(b>=65&&b<=90)||(b>=97&&b<=122)))r+=`offset ${i}: <mark>${esc(vis(t))}</mark><br>`}}
+ h+=line("Crib dragging: readable results for the guess “"+esc($("crib").value)+"”",r||"no readable result");
+ $("o2").innerHTML=h;}
+
+function r3(){const a=enc($("b1").value),b=enc($("b2").value),s=num("s3");
+ if(a.length!==b.length||!a.length){$("o3").innerHTML='<div class="row bad">The two messages must have the same length ('+a.length+' and '+b.length+').</div>';return}
+ const c=en(a,s),d=xor(a,b),f=xor(c,d);
+ const marked=[...f].map((v,i)=>{const t=v.toString(16).padStart(2,"0");return d[i]?`<mark>${t}</mark>`:t}).join(" ");
+ $("o3").innerHTML=line("Original C (hex)",hex(c))+line("Delta = original xor wanted (hex)",hex(d))+line("Forged C’ = C xor Delta (changed bytes marked)",marked)+
+ line("Receiver decrypts C’",esc(vis(en(f,s)))+' &nbsp; <span class="bad">accepted, no error</span>')+
+ '<div class="row ok">With ChaCha20-Poly1305 the same change fails the authentication tag and is rejected.</div>';}
+
+function r4(){const o=$("o4");o.innerHTML='<div class="row">Searching…</div>';
+ setTimeout(()=>{const seed=Math.min(16777215,num("d1")),m=enc($("d2").value),kn=enc($("d3").value),ct=en(m,seed);
+  if(!kn.length){o.innerHTML='<div class="row bad">Enter some known text.</div>';return}
+  const n=Math.min(kn.length,ct.length),k=xor(kn.slice(0,n),ct.slice(0,n)),f=k[0],t0=performance.now();let found=null,tried=16777216;
+  for(let s=0;s<16777216;s++){if((((Math.imul(1103515245,s)+12345)&0xFFFFFF)>>>16)!==f)continue;
+   const t=ks(s,n);let ok=true;for(let i=0;i<n;i++)if(t[i]!==k[i]){ok=false;break}if(ok){found=s;tried=s+1;break}}
+  const dt=((performance.now()-t0)/1000).toFixed(2);
+  o.innerHTML=line("Ciphertext (hex)",hex(ct))+line("Keystream bytes known to the attacker",hex(k))+
+  (found===null?'<div class="row bad">No seed found. Try more known text.</div>':
+  line("Seed found",`<b>${found}</b> after ${tried.toLocaleString()} candidates in ${dt} s`)+line("Decrypted message",esc(vis(en(ct,found))))+
+  '<div class="row">Seeds that differ only in the top 7 bits give the same keystream, so the effective key space is 2^24, not 2^31.</div>');},20);}
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+["m1","s1","s1b"].forEach(i=>$(i).oninput=r1);
+["a1","a2","s2","mode","crib"].forEach(i=>$(i).oninput=r2);
+["b1","b2","s3"].forEach(i=>$(i).oninput=r3);
+$("run4").onclick=r4;r1();r2();r3();
+</script>
+</body>
+</html>
