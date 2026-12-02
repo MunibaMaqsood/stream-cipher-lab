@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stream Cipher Interactive Lab</title>
 <style>
-:root{--bg:#0A1F44;--fg:#F2F6FF;--mut:#A9B8D6;--card:#13306B;--bd:#2A4A8A;--acc:#4DA3FF;--bad:#FF8A80;--ok:#5FD39A;--hl:#3B3315;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#F3EFFC;--fg:#2B2350;--mut:#6B6490;--card:#FFFFFF;--bd:#D9CFF5;--acc:#6D4FD6;--bad:#C0354A;--ok:#1F8A5B;--hl:#FFF1C2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:900px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 6px}h3{font-size:1rem;margin:16px 0 4px;color:var(--acc)}
+h1{font-size:1.7rem;margin:0 0 4px;background:linear-gradient(90deg,#6D4FD6,#B07CE8);-webkit-background-clip:text;background-clip:text;color:transparent}h2{font-size:1.15rem;margin:0 0 6px}h3{font-size:1rem;margin:16px 0 4px;color:var(--acc)}
 .sub{color:var(--mut);margin:0 0 6px}
 .who{color:var(--mut);font-size:.85rem;margin:0 0 14px}
 .warn{background:var(--hl);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.9rem;margin-bottom:14px}
 nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:.92rem}
-nav button[aria-selected="true"]{background:var(--acc);color:#06142e;border-color:var(--acc)}
-section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.92rem}
+nav button[aria-selected="true"]{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 4px 12px rgba(109,79,214,.3)}
+section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;box-shadow:0 6px 24px rgba(109,79,214,.10)}
 section.on{display:block}
 label{display:block;font-size:.85rem;color:var(--mut);margin:10px 0 3px}
 input[type=text],input[type=number],select{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
 button.go,button.ghost{margin-top:12px;margin-right:6px;padding:9px 16px;border-radius:8px;font:inherit;cursor:pointer}
-button.go{border:0;background:var(--acc);color:#06142e}
+button.go{border:0;background:var(--acc);color:#fff}
 button.ghost{border:1px solid var(--bd);background:transparent;color:var(--fg)}
 .row{margin-top:10px}.k{font-size:.8rem;color:var(--mut)}
 .box{font-family:Consolas,Menlo,monospace;font-size:.85rem;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;word-break:break-all;overflow-x:auto}
@@ -40,7 +40,7 @@ th{background:var(--bg);color:var(--acc)}
 .cells{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
 .cell{width:42px;text-align:center;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:4px 0 6px;font-family:Consolas,Menlo,monospace;font-size:1.1rem}
 .cell .idx{display:block;font-size:.62rem;color:var(--mut);font-family:system-ui,sans-serif}
-.cell.tap{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#0d2a5c}
+.cell.tap{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset;background:#E9E1FF}
 .taps{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .taps label{display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--fg)}
 </style>
